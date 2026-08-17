@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método Esencia</title>
+<link rel="stylesheet" href="card-template.css">
+<link rel="stylesheet" href="sorteo.css">
+</head>
+<body class="sorteo-body">
+
+  <div class="sorteo-layout">
+    <div class="sorteo-left">
+      <div class="sorteo-header">
+        <h1>Método Esencia</h1>
+        <div class="title-divider"><span></span><i>&#9825;</i><span></span></div>
+        <p>Elegí una categoría y dejá que la carta te elija a vos</p>
+      </div>
+
+      <div class="category-picker" id="categoryPicker"></div>
+
+      <div class="draw-action">
+        <button class="draw-btn" id="drawBtn" disabled type="button">Tirar</button>
+        <span class="draw-hint" id="drawHint">Elegí una categoría para empezar</span>
+      </div>
+
+      <div class="sorteo-empty" id="sorteoEmpty" hidden>
+        <p>Todavía no hay categorías ni cartas cargadas.</p>
+      </div>
+    </div>
+
+    <div class="sorteo-right">
+      <div class="draw-stage" id="drawStage">
+        <div class="deck-shadow s2"></div>
+        <div class="deck-shadow s1"></div>
+        <div class="flip-card" id="flipCard">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="card-back" id="cardBack"></div>
+            </div>
+            <div class="flip-card-back">
+              <div class="card-thumb-frame" id="revealFrame"></div>
+            </div>
+          </div>
+        </div>
+        <div class="shuffle-deck">
+          <div class="shuffle-card c1"></div>
+          <div class="shuffle-card c2"></div>
+          <div class="shuffle-card c3"></div>
+          <div class="shuffle-card c4"></div>
+          <div class="shuffle-card c5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sorteo-footer">
+    <a href="admin.html">⚙ Administrar mazo</a>
+  </div>
+
+<script src="shared.js"></script>
+<script src="sorteo.js"></script>
+</body>
+</html>

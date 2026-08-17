@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor de Cartas</title>
+<link rel="stylesheet" href="card-template.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <h2>Editor de Cartas</h2>
+    <p class="muted">Ingresá tus credenciales para continuar</p>
+    <form id="loginForm">
+      <label>Usuario
+        <input id="loginUserInput" type="text" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input id="loginPassInput" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="login-error" id="loginError"></p>
+      <button class="btn btn-primary btn-block" type="submit">Ingresar</button>
+    </form>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Editor de Cartas</h1>
+      <a class="brand-back" href="index.html">← Ver sorteo</a>
+    </div>
+    <div class="category-list" id="categoryList"></div>
+    <button id="addCategoryBtn" class="btn btn-primary btn-block" type="button">+ Nueva categoría</button>
+
+    <div class="sidebar-footer">
+      <button id="downloadDeckBtn" class="link-btn" type="button">⬇ Descargar mazo completo (.zip)</button>
+      <button id="exportDataBtn" class="link-btn" type="button">Exportar respaldo</button>
+      <button id="importDataBtn" class="link-btn" type="button">Importar respaldo</button>
+      <input type="file" id="importDataInput" accept="application/json" hidden>
+      <button id="logoutBtn" class="link-btn danger" type="button">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="main-header">
+      <div>
+        <h2 id="currentCategoryName">Elegí o creá una categoría</h2>
+        <span class="muted" id="currentCategoryCount"></span>
+      </div>
+      <div class="main-header-actions">
+        <button id="downloadCategoryBtn" class="btn" type="button" disabled>⬇ Descargar categoría</button>
+        <button id="addCardBtn" class="btn btn-primary" type="button" disabled>+ Nueva carta</button>
+      </div>
+    </header>
+
+    <div class="card-grid" id="cardGrid"></div>
+    <div class="empty-state" id="emptyState">
+      <p>Creá tu primera categoría para empezar a armar cartas.</p>
+    </div>
+  </main>
+</div>
+
+<!-- Category modal -->
+<div class="modal-overlay" id="categoryModal" hidden>
+  <div class="modal">
+    <h3 id="categoryModalTitle">Nueva categoría</h3>
+    <label>Nombre de la categoría
+      <input id="categoryNameInput" type="text" maxlength="60" placeholder="Ej: Lo que me impulsa">
+    </label>
+    <label>Color de la categoría
+      <input id="categoryColorInput" type="color" value="#1b2a49">
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="deleteCategoryBtn" type="button" hidden>Eliminar categoría</button>
+      <span class="spacer"></span>
+      <button class="btn" data-close type="button">Cancelar</button>
+      <button class="btn btn-primary" id="saveCategoryBtn" type="button">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Card editor modal -->
+<div class="modal-overlay" id="cardModal" hidden>
+  <div class="modal modal-wide">
+    <div class="editor-grid">
+      <div class="editor-form">
+        <h3 id="cardModalTitle">Nueva carta</h3>
+
+        <label>Número
+          <input id="cardNumberInput" type="text" maxlength="3" placeholder="01">
+        </label>
+        <label>Título
+          <input id="cardTitleInput" type="text" maxlength="60" placeholder="Mi fuente interna">
+        </label>
+        <label>Subtítulo
+          <textarea id="cardSubtitleInput" rows="2" maxlength="180" placeholder="Mi energía nace de adentro, no de la aprobación externa."></textarea>
+        </label>
+        <label>Pregunta poderosa
+          <textarea id="cardQuestionInput" rows="2" maxlength="160" placeholder="¿Qué te da energía incluso en los días difíciles?"></textarea>
+        </label>
+        <label>Imagen
+          <input id="cardImageInput" type="file" accept="image/*">
+        </label>
+        <p class="field-warning" id="lowResWarning" hidden>⚠ Esta imagen puede verse borrosa al imprimir (resolución baja para el tamaño de la carta).</p>
+        <button type="button" class="link-btn danger" id="removeImageBtn" hidden>Quitar imagen</button>
+
+        <div class="modal-actions">
+          <button class="btn btn-danger" id="deleteCardBtn" type="button" hidden>Eliminar carta</button>
+          <span class="spacer"></span>
+          <button class="btn" data-close type="button">Cancelar</button>
+          <button class="btn btn-primary" id="saveCardBtn" type="button">Guardar</button>
+        </div>
+      </div>
+
+      <div class="editor-preview">
+        <div class="card-scale-wrap">
+          <div class="card-scale-inner" id="cardPreviewMount"></div>
+        </div>
+        <button class="btn btn-block" id="downloadPreviewBtn" type="button">⬇ Descargar PNG</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="auth.js"></script>
+<script src="shared.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
